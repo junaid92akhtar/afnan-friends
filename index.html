@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Afnan Friends</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    i
+    <style>
+        /* Animated gradient background */
+        body {
+            position: relative;
+            overflow-x: hidden;
+        }
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, #e0f7fa, #bbdefb, #e1bee7, #b2ebf2);
+            background-size: 400%;
+            z-index: -1;
+            animation: gradient 15s ease infinite;
+            opacity: 0.5;
+        }
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans">
+    <div id="login-page" class="min-h-screen flex items-center justify-center">
+        <div class="bg-white p-8 rounded-lg shadow-lg w-full max-w-md">
+            <h1 class="text-3xl font-bold text-center mb-6">Afnan Friends</h1>
+            <h2 class="text-xl font-semibold text-center mb-4">Login</h2>
+            <div class="mb-4">
+                <label class="block text-gray-700 mb-2" for="username">Username</label>
+                <input id="username" type="text" class="w-full p-2 border rounded" placeholder="Enter username">
+            </div>
+            <div class="mb-6">
+                <label class="block text-gray-700 mb-2" for="password">Password</label>
+                <input id="password" type="password" class="w-full p-2 border rounded" placeholder="Enter password">
+            </div>
+            <div class="mb-4">
+                <label class="block text-gray-700 mb-2">Login As:</label>
+                <select id="role" class="w-full p-2 border rounded">
+                    <option value="user">User</option>
+                    <option value="admin">Admin</option>
+                </select>
+            </div>
+            <button onclick="handleLogin()" class="w-full bg-blue-500 text-white p-2 rounded hover:bg-blue-600">Login</button>
+            <p id="error-message" class="text-red-500 text-center mt-4 hidden">Invalid credentials</p>
+        </div>
+    </div>
+
+    <div id="main-content" class="hidden">
+        <!-- Navigation Bar -->
+        <nav class="bg-blue-500 text-white p-4">
+            <div class="container mx-auto flex justify-between items-center">
+                <h1 class="text-2xl font-bold">Afnan Friends</h1>
+                <div>
+                    <a href="#" onclick="showPage('home')" class="px-4 hover:underline">Home</a>
+                    <a href="#" onclick="showPage('about')" class="px-4 hover:underline">About</a>
+                    <a href="#" onclick="showPage('contact')" class="px-4 hover:underline">Contact</a>
+                    <a href="#" onclick="showPage('profile')" class="px-4 hover:underline">Profile</a>
+                    <a href="#" onclick="showPage('admin')" class="px-4 hover:underline hidden" id="admin-link">Admin Dashboard</a>
+                    <a href="#" onclick="handleLogout()" class="px-4 hover:underline">Logout</a>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Pages -->
+        <div id="home" class="container mx-auto p-6">
+            <!-- Welcome Banner -->
+            <div class="bg-gradient-to-r from-blue-400 to-purple-400 text-white rounded-lg shadow-lg p-8 mb-8 text-center">
+                <h1 class="text-4xl font-extrabold mb-2">Welcome to Afnan Friends!</h1>
+                <p class="text-lg">Where friendships blossom and memories are made.</p>
+            </div>
+
+            <!-- Members List Section -->
+            <div class="mb-12">
+                <h3 class="text-2xl font-bold mb-4 text-blue-700 text-center">Our Members</h3>
+                <ul id="members-list" class="grid grid-cols-2 md:grid-cols-4 gap-4 justify-center text-center">
+                    <li class="bg-white p-4 rounded shadow font-semibold">User1</li>
+                    <li class="bg-white p-4 rounded shadow font-semibold">Admin1</li>
+                    <!-- Add more members dynamically if needed -->
+                </ul>
+            </div>
+
+            <!-- Connect/Share/Explore Section -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+                <div class="bg-white p-6 rounded-lg shadow-lg transform hover:scale-105 transition-transform">
+                    <h3 class="text-xl font-semibold text-blue-600 mb-2">Connect</h3>
+                    <p>Find and connect with friends from around the world through our intuitive platform.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-lg transform hover:scale-105 transition-transform">
+                    <h3 class="text-xl font-semibold text-blue-600 mb-2">Share</h3>
+                    <p>Post updates, photos, and experiences to build stronger bonds with your network.</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-lg transform hover:scale-105 transition-transform">
+                    <h3 class="text-xl font-semibold text-blue-600 mb-2">Explore</h3>
+                    <p>Join groups, attend events, and discover new interests with our community.</p>
+                </div>
+            </div>
+
+            <!-- Featured Events Section -->
+            <div class="mb-12">
+                <h3 class="text-2xl font-bold mb-6 text-center text-blue-700">Featured Events</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white p-6 rounded-lg shadow-lg">
+                        <h4 class="text-lg font-semibold mb-2">Community Meetup 2025</h4>
+                        <p class="text-gray-600 mb-2">Join us for a fun-filled day of networking and activities on August 15, 2025.</p>
+                        <button class="bg-blue-500 text-white p-2 rounded hover:bg-blue-600">Learn More</button>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-lg">
+                        <h4 class="text-lg font-semibold mb-2">Virtual Game Night</h4>
+                        <p class="text-gray-600 mb-2">Compete with friends in our online game night on September 10, 2025.</p>
+                        <button class="bg-blue-500 text-white p-2 rounded hover:bg-blue-600">Join Now</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gallery Section -->
+            <div id="gallery-section" class="mb-12">
+                <h3 class="text-2xl font-bold mb-6 text-center text-blue-700">Community Gallery</h3>
+                <!-- Gallery Admin Controls -->
+                <div id="admin-controls" class="mb-4 hidden">
+                    <input id="photo-url" type="text" class="p-2 border rounded w-3/4 mb-2" placeholder="Enter photo URL">
+                    <button onclick="addPhoto()" class="bg-blue-500 text-white p-2 rounded hover:bg-blue-600 ml-2">Add Photo by URL</button>
+                    <div class="mt-2">
+                        <input id="photo-file" type="file" accept="image/*" class="p-2 border rounded w-3/4">
+                        <button onclick="uploadPhotoFile()" class="bg-green-500 text-white p-2 rounded hover:bg-green-600 ml-2">Upload from File</button>
+                    </div>
+                </div>
+                <div id="gallery" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+                    <!-- Photos will be dynamically added here -->
+                </div>
+            </div>
+
+            <!-- Testimonials Section -->
+            <div class="mb-12">
+                <h3 class="text-2xl font-bold mb-6 text-center text-blue-700">What Our Members Say</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-white p-6 rounded-lg shadow-lg">
+                        <p class="text-gray-600 mb-2 italic">"Afnan Friends helped me find lifelong friends!"</p>
+                        <p class="text-blue-600 font-semibold">–Zahid</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-lg">
+                        <p class="text-gray-600 mb-2 italic">"The events are amazing and so easy to join!"</p>
+                        <p class="text-blue-600 font-semibold">Junaid akhtar</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-lg">
+                        <p class="text-gray-600 mb-2 italic">"I love sharing my moments with this community."</p>
+                        <p class="text-blue-600 font-semibold">–Swadique</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="about" class="container mx-auto p-6 hidden">
+            <h2 class="text-2xl font-bold mb-4">About Afnan Friends</h2>
+            <p class="text-lg mb-4">Founded in 2025, Afnan Friends is dedicated to building a global community where everyone feels connected. Our platform is designed to foster meaningful relationships and create a safe space for sharing and collaboration.</p>
+            <p class="text-lg">Our team is passionate about bringing people together through innovative features and a user-friendly interface. Whether you're here to make new friends or strengthen existing bonds, Afnan Friends is your home.</p>
+        </div>
+
+        <div id="contact" class="container mx-auto p-6 hidden">
+            <h2 class="text-2xl font-bold mb-4">Get in Touch</h2>
+            <p class="text-lg mb-4">We'd love to hear from you! Reach out with any questions, feedback, or suggestions.</p>
+            <ul class="list-disc pl-6 mb-4">
+                <li>Email: <a href="mailto:contact@afnanfriends.com" class="text-blue-500 hover:underline">contact@afnanfriends.com</a></li>
+                <li>Phone: (123) 456-7890</li>
+                <li>Address: 123 Friendship Lane, Community City, World</li>
+            </ul>
+            <p class="text-lg">Follow us on social media for updates and community highlights!</p>
+        </div>
+
+        <div id="profile" class="container mx-auto p-6 hidden">
+            <h2 class="text-2xl font-bold mb-4">Your Profile</h2>
+            <div class="bg-white p-4 rounded shadow">
+                <p class="text-lg mb-2">Username: <span id="profile-username" class="font-semibold"></span></p>
+                <p class="text-lg mb-2">Role: <span id="profile-role" class="font-semibold"></span></p>
+                <p class="text-lg">Bio: Welcome to your profile! Update your bio to share more about yourself with the Afnan Friends community.</p>
+                <button class="mt-4 bg-blue-500 text-white p-2 rounded hover:bg-blue-600">Edit Profile</button>
+            </div>
+        </div>
+
+        <div id="admin" class="container mx-auto p-6 hidden">
+            <h2 class="text-2xl font-bold mb-4">Admin Dashboard</h2>
+            <p class="text-lg mb-6">Manage the Afnan Friends platform with powerful tools to oversee users, members, content, and settings.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- User Management (existing) -->
+                <div class="bg-white p-6 rounded-lg shadow-lg">
+                    <h3 class="text-xl font-semibold mb-3">User Management</h3>
+                    <p class="text-lg mb-4">View and edit user accounts, assign roles, and manage permissions.</p>
+                    <div class="mb-4">
+                        <input id="user-search" type="text" class="w-full p-2 border rounded" placeholder="Search users...">
+                    </div>
+                    <ul id="user-list" class="list-disc pl-6 mb-4">
+                        <li>User1 - Active <button class="ml-2 text-blue-500 hover:underline" onclick="editUser('user1')">Edit</button></li>
+                        <li>Admin1 - Active <button class="ml-2 text-blue-500 hover:underline" onclick="editUser('admin1')">Edit</button></li>
+                    </ul>
+                    <button class="bg-blue-500 text-white p-2 rounded hover:bg-blue-600">Add New User</button>
+                </div>
+                <!-- Member Management (NEW) -->
+                <div class="bg-white p-6 rounded-lg shadow-lg">
+                    <h3 class="text-xl font-semibold mb-3">Member Management</h3>
+                    <p class="text-lg mb-4">Add or remove class members below.</p>
+                    <form id="addMemberForm" class="mb-4 flex">
+                        <input type="text" id="memberName" class="w-full p-2 border rounded" placeholder="Member Name" required>
+                        <button type="submit" class="bg-green-500 text-white p-2 rounded hover:bg-green-600 ml-2">Add Member</button>
+                    </form>
+                    <ul id="admin-members-list" class="list-disc pl-6 mb-4"></ul>
+                </div>
+                <!-- Content Moderation (existing) -->
+                <div class="bg-white p-6 rounded-lg shadow-lg">
+                    <h3 class="text-xl font-semibold mb-3">Content Moderation</h3>
+                    <p class="text-lg mb-4">Review reported posts and comments to maintain a safe community.</p>
+                    <div class="mb-4">
+                        <select class="w-full p-2 border rounded">
+                            <option>Pending Reports</option>
+                            <option>Resolved Reports</option>
+                        </select>
+                    </div>
+                    <p class="text-sm italic">2 pending reports</p>
+                    <button class="mt-2 bg-blue-500 text-white p-2 rounded hover:bg-blue-600">View Reports</button>
+                </div>
+                <!-- Site Settings (existing) -->
+                <div class="bg-white p-6 rounded-lg shadow-lg">
+                    <h3 class="text-xl font-semibold mb-3">Site Settings</h3>
+                    <p class="text-lg mb-4">Customize platform appearance and notification preferences.</p>
+                    <div class="mb-4">
+                        <label class="block text-gray-700 mb-2">Theme</label>
+                        <select class="w-full p-2 border rounded">
+                            <option>Light</option>
+                            <option>Dark</option>
+                        </select>
+                    </div>
+                    <button class="bg-blue-500 text-white p-2 rounded hover:bg-blue-600">Save Settings</button>
+                </div>
+                <!-- Analytics (existing) -->
+                <div class="bg-white p-6 rounded-lg shadow-lg">
+                    <h3 class="text-xl font-semibold mb-3">Analytics</h3>
+                    <p class="text-lg mb-4">Monitor user engagement and platform performance metrics.</p>
+                    <ul class="list-disc pl-6 mb-4">
+                        <li>Active Users: 150</li>
+                        <li>Posts This Week: 320</li>
+                        <li>Average Session Time: 12 min</li>
+                    </ul>
+                    <button class="bg-blue-500 text-white p-2 rounded hover:bg-blue-600">View Detailed Analytics</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Simulated user database (in a real app, use a secure backend)
+        const users = {
+            'user1': { password: 'pass123', role: 'user' },
+            'admin1': { password: 'admin123', role: 'admin' }
+        };
+
+        // Simulated photo database (in a real app, use a backend)
+        let photos = [
+            'https://via.placeholder.com/300x200?text=Community+Event+1',
+            'https://via.placeholder.com/300x200?text=Community+Event+2',
+            'https://via.placeholder.com/300x200?text=Community+Event+3'
+        ];
+
+        let members = ['User1', 'Admin1']; // Initial members
+
+        function handleLogin() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const role = document.getElementById('role').value;
+            const errorMessage = document.getElementById('error-message');
+
+            if (users[username] && users[username].password === password && users[username].role === role) {
+                localStorage.setItem('loggedInUser', JSON.stringify({ username, role }));
+                document.getElementById('login-page').classList.add('hidden');
+                document.getElementById('main-content').classList.remove('hidden');
+                if (role === 'admin') {
+                    document.getElementById('admin-link').classList.remove('hidden');
+                    document.getElementById('admin-controls').classList.remove('hidden');
+                }
+                showPage('home');
+                updateProfile();
+                renderGallery();
+            } else {
+                errorMessage.classList.remove('hidden');
+            }
+        }
+
+        function handleLogout() {
+            localStorage.removeItem('loggedInUser');
+            document.getElementById('login-page').classList.remove('hidden');
+            document.getElementById('main-content').classList.add('hidden');
+            document.getElementById('admin-link').classList.add('hidden');
+            document.getElementById('admin-controls').classList.add('hidden');
+            document.getElementById('error-message').classList.add('hidden');
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+        }
+
+        function showPage(pageId) {
+            const pages = ['home', 'about', 'contact', 'profile', 'admin'];
+            pages.forEach(page => {
+                document.getElementById(page).classList.add('hidden');
+            });
+            document.getElementById(pageId).classList.remove('hidden');
+            if (pageId === 'profile') {
+                updateProfile();
+            } else if (pageId === 'home') {
+                renderGallery();
+            } else if (pageId === 'admin') {
+                renderAdminMembers();
+            }
+        }
+
+        function updateProfile() {
+            const user = JSON.parse(localStorage.getItem('loggedInUser') || '{}');
+            document.getElementById('profile-username').textContent = user.username || 'N/A';
+            document.getElementById('profile-role').textContent = user.role || 'N/A';
+        }
+
+        function editUser(username) {
+            alert(`Editing user: ${username}`);
+            // In a real app, this would open a form to edit user details
+        }
+
+        function renderGallery() {
+            const gallery = document.getElementById('gallery');
+            const user = JSON.parse(localStorage.getItem('loggedInUser') || '{}');
+            const isAdmin = user.role === 'admin';
+            gallery.innerHTML = '';
+            photos.forEach((photo, index) => {
+                const photoDiv = document.createElement('div');
+                photoDiv.className = 'relative';
+                photoDiv.innerHTML = `
+                    <img src="${photo}" alt="Gallery Photo" class="w-full h-48 object-cover rounded">
+                    ${isAdmin ? `<button onclick="removePhoto(${index})" class="absolute top-2 right-2 bg-red-500 text-white p-1 rounded hover:bg-red-600">Remove</button>` : ''}
+                `;
+                gallery.appendChild(photoDiv);
+            });
+        }
+
+        function addPhoto() {
+            const photoUrl = document.getElementById('photo-url').value;
+            if (photoUrl) {
+                photos.push(photoUrl);
+                document.getElementById('photo-url').value = '';
+                renderGallery();
+            } else {
+                alert('Please enter a valid photo URL');
+            }
+        }
+
+        function removePhoto(index) {
+            photos.splice(index, 1);
+            renderGallery();
+        }
+
+        function uploadPhotoFile() {
+            const fileInput = document.getElementById('photo-file');
+            const file = fileInput.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    photos.push(e.target.result); // Base64 image string
+                    renderGallery();
+                };
+                reader.readAsDataURL(file);
+                fileInput.value = '';
+            } else {
+                alert('Please select a photo file to upload');
+            }
+        }
+
+        function renderAdminMembers() {
+            const list = document.getElementById('admin-members-list');
+            list.innerHTML = '';
+            members.forEach((name, idx) => {
+                const li = document.createElement('li');
+                li.textContent = name;
+                const removeBtn = document.createElement('button');
+                removeBtn.textContent = 'Remove';
+                removeBtn.className = 'ml-2 bg-red-500 text-white px-2 py-1 rounded hover:bg-red-600 text-xs';
+                removeBtn.onclick = () => {
+                    members.splice(idx, 1);
+                    renderAdminMembers();
+                    renderMembersList(); // update home page members list
+                };
+                li.appendChild(removeBtn);
+                list.appendChild(li);
+            });
+        }
+
+        // Add member form handler
+        document.getElementById('addMemberForm').onsubmit = function(e) {
+            e.preventDefault();
+            const name = document.getElementById('memberName').value.trim();
+            if (name) {
+                members.push(name);
+                document.getElementById('memberName').value = '';
+                renderAdminMembers();
+                renderMembersList(); // update home page members list
+            }
+        };
+
+        // Render members on home page
+        function renderMembersList() {
+            const list = document.getElementById('members-list');
+            list.innerHTML = '';
+            members.forEach(name => {
+                const li = document.createElement('li');
+                li.className = "bg-white p-4 rounded shadow font-semibold";
+                li.textContent = name;
+                list.appendChild(li);
+            });
+        }
+
+        // Check if user is already logged in
+        window.onload = () => {
+            const user = localStorage.getItem('loggedInUser');
+            if (user) {
+                const { role } = JSON.parse(user);
+                document.getElementById('main-content').classList.remove('hidden');
+                document.getElementById('login-page').classList.add('hidden');
+                document.getElementById('admin-controls').classList.remove('hidden');
+                document.getElementById('admin-link').classList.remove('hidden');
+                if (role === 'admin') {
+                    document.getElementById('main-content').classList.remove('hidden');
+                    document.getElementById('login-page').classList.add('hidden');
+                    document.getElementById('login-page').classList.add('hidden');
+                    document.getElementById('main-content').classList.remove('hidden');
+                    if (role === 'admin') {
+                        document.getElementById('admin-link').classList.remove('hidden');
+                        document.getElementById('admin-controls').classList.remove('hidden');
+                    }
+                    showPage('home');
+                    updateProfile();
+                    renderGallery();
+                }
+            };
+        }
+    </script>
+</body>
+</html>
+
